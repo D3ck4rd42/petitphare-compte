@@ -39,7 +39,7 @@ export function creerCompte({ url, anonKey, recuperer = globalThis.fetch.bind(gl
     /** Le code tapé ouvre une session neuve ; rien n'est rangé, la page la garde en mémoire. */
     async verifier(saisie, code) {
       const r = await appel("/auth/v1/verify", { type: "email", email: normaliserEmail(saisie), token: code.trim() });
-      if (!r.ok) throw new Error("Code refusé : vérifiez-le, ou demandez-en un nouveau.");
+      if (!r.ok) throw new Error("Code refusé : il est faux, ou il a plus d'une heure. Vérifiez-le, ou demandez-en un nouveau.");
       const o = await r.json();
       return o.access_token;
     },
