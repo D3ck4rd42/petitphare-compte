@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Supprimer votre compte · Petit Phare</title>
-  <meta name="description" content="Supprimer le compte famille de Scoriki, Minuki et QuestTrail, et toutes les données de la famille sur le serveur.">
+  <meta name="description" content="Supprimer le compte famille de Scoriki, Minuki et Chroniki, et toutes les données de la famille sur le serveur.">
   <style>
     :root { --encre: #1d1a2e; --papier: #fdf8ef; --carte: #ffffff; --trait: #e6dccb; --accent: #f2b632; --danger: #b3261e; --doux: #5b5670; }
     * { box-sizing: border-box; }
@@ -13,17 +13,24 @@
     .marque { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; color: var(--doux); }
     h1 { font-size: 1.9rem; line-height: 1.2; margin: .3rem 0 1rem; }
     h2 { font-size: 1.15rem; margin: 0 0 .6rem; }
+    h2:focus { outline: none; }
     p { margin: 0 0 .9rem; }
     ul { margin: 0 0 1rem; padding-left: 1.2rem; }
     .carte { background: var(--carte); border: 2px solid var(--encre); border-radius: 18px; padding: 1.3rem 1.2rem; margin: 1.4rem 0; }
     label { display: block; font-weight: 600; margin-bottom: .35rem; }
-    input { width: 100%; font: inherit; padding: .75rem .9rem; border: 2px solid var(--trait); border-radius: 12px; background: #fff; color: var(--encre); }
+    /* Bord du champ en --doux (7:1 sur blanc) : --trait (1,4:1) le rendait presque invisible (WCAG 1.4.11, revue D1, Q32). */
+    input { width: 100%; font: inherit; padding: .75rem .9rem; border: 2px solid var(--doux); border-radius: 12px; background: #fff; color: var(--encre); }
     input:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--encre); }
     button { font: inherit; font-weight: 700; margin-top: .9rem; padding: .75rem 1.3rem; border-radius: 999px; border: 2px solid var(--encre); background: var(--accent); color: var(--encre); cursor: pointer; min-height: 48px; }
+    button:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
     button:disabled { opacity: .55; cursor: progress; }
     button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    button.secondaire { background: transparent; font-weight: 600; margin-top: .2rem; }
+    /* « Ne rien supprimer » se tient à distance du bouton rouge : un pouce qui glisse ne tombe pas sur l'autre. */
+    button.danger + button.secondaire { margin-top: 1rem; }
     .note { color: var(--doux); font-size: .95rem; }
     .message { margin-top: .9rem; font-weight: 600; }
+    .message:empty { display: none; }
     .message.erreur { color: var(--danger); }
     [hidden] { display: none !important; }
   </style>
@@ -32,7 +39,7 @@
 <main>
   <div class="marque">Petit Phare</div>
   <h1>Supprimer votre compte famille</h1>
-  <p>Ce compte sert à sauvegarder et synchroniser les apps <strong>Scoriki</strong>, <strong>Minuki</strong> et <strong>QuestTrail</strong>. Vous pouvez le supprimer ici, sans avoir les apps sous la main, ou depuis l'espace parent de n'importe laquelle des trois.</p>
+  <p>Ce compte sert à sauvegarder et synchroniser les apps <strong>Scoriki</strong>, <strong>Minuki</strong> et <strong>Chroniki</strong>. Vous pouvez le supprimer ici, sans avoir les apps sous la main, ou depuis l'espace parent de n'importe laquelle des trois.</p>
 
   <div class="carte">
     <h2>Ce qui est effacé</h2>
@@ -41,12 +48,15 @@
       <li>votre famille : les enfants, leurs missions, points, moments, parcours et réglages enregistrés sur le serveur ;</li>
       <li>les appareils reliés à la famille, qui ne pourront plus se synchroniser.</li>
     </ul>
-    <p>L'effacement est immédiat et définitif sur le serveur. Les copies de sauvegarde du serveur disparaissent d'elles-mêmes sous 30 jours au plus. Si un autre parent partage la famille, seul votre compte part : la famille reste à l'autre parent.</p>
-    <p class="note">Ce qui est enregistré sur les téléphones reste sur les téléphones : désinstaller l'app l'efface.</p>
+    <p>L'effacement est immédiat et définitif sur le serveur, sauf le journal des connexions (votre adresse e-mail et l'adresse IP de chaque connexion), effacé au plus tard 30 jours après. Les copies de sauvegarde du serveur disparaissent d'elles-mêmes sous 30 jours au plus. Si un autre parent partage la famille, seul votre compte part : la famille reste à l'autre parent.</p>
+    <p class="note">Ce qui est enregistré sur les téléphones reste sur les téléphones. Désinstaller l'app l'efface, sauf la copie que la sauvegarde d'Android garde dans le compte Google du téléphone et rend à la réinstallation : pour l'effacer aussi, désactivez la sauvegarde d'Android dans les réglages du téléphone, puis désinstallez l'app.</p>
   </div>
 
+  <noscript><p class="carte">Cette page a besoin de JavaScript pour envoyer le code. Sans lui, supprimez le compte depuis l'espace parent de l'une des apps, ou écrivez à <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a>.</p></noscript>
+  <p class="carte" id="panne-page" role="alert" hidden>La page n'a pas pu se charger entièrement. Rechargez-la dans quelques minutes. Sinon, supprimez le compte depuis l'espace parent de l'une des apps, ou écrivez à <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a>.</p>
+
   <form class="carte" id="etape-email" novalidate>
-    <h2>1. Votre adresse</h2>
+    <h2 tabindex="-1">1. Votre adresse</h2>
     <label for="email">L'adresse e-mail du compte parent</label>
     <input id="email" type="email" autocomplete="email" inputmode="email" required>
     <button type="submit">Recevoir un code</button>
@@ -54,81 +64,105 @@
   </form>
 
   <form class="carte" id="etape-code" novalidate hidden>
-    <h2>2. Le code reçu</h2>
-    <p>Si un compte existe pour cette adresse, un code à 6 chiffres vient d'y être envoyé. Il peut mettre plusieurs minutes à arriver et reste valable 1 heure.</p>
+    <h2 tabindex="-1">2. Le code reçu</h2>
+    <p>Si un compte existe pour <strong id="adresse-visee">cette adresse</strong>, un code à 6 chiffres vient d'y être envoyé. Il peut mettre plusieurs minutes à arriver et reste valable 1 heure. Un seul code part par minute : redemandé plus tôt, c'est le précédent qui compte.</p>
     <label for="code">Code reçu par e-mail</label>
-    <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
-    <button type="submit">Vérifier le code</button>
+    <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
     <p class="message" role="status" aria-live="polite"></p>
+    <button type="submit">Continuer</button>
+    <button type="button" class="secondaire" id="retour">Changer d'adresse ou renvoyer un code</button>
   </form>
 
   <form class="carte" id="etape-confirmation" novalidate hidden>
-    <h2>3. Confirmer</h2>
+    <h2 tabindex="-1">3. Confirmer</h2>
+    <p>Votre code sera vérifié au moment où vous confirmez. Confirmez dans l'heure qui suit son envoi : au-delà, il faudra en demander un nouveau.</p>
     <p>La suppression ne peut pas être annulée.</p>
     <button type="submit" class="danger">Supprimer définitivement le compte et les données de la famille</button>
+    <button type="button" class="secondaire" id="renoncer">Ne rien supprimer</button>
     <p class="message" role="status" aria-live="polite"></p>
   </form>
 
   <div class="carte" id="fin" hidden>
-    <h2>C'est fait</h2>
-    <p class="message" role="status"></p>
+    <h2 tabindex="-1">C'est fait</h2>
+    <p class="message" role="status" aria-live="polite"></p>
   </div>
 
-  <p class="note"><a href="confidentialite/">Politique de confidentialité</a> · Contact : <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a></p>
+  <p class="note"><a href="confidentialite/" target="_blank" rel="noopener">Politique de confidentialité</a> · <a href="enfants/" target="_blank" rel="noopener">Pour les enfants</a> · Contact : <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a></p>
 </main>
+<script>
+  // Si le module ne s'exécute pas (un ancien compte.js resté en cache, sans creerParcours, ou un réseau coupé), les
+  // formulaires partiraient en GET vers la page, qui se rechargerait sans un mot : on le dit, et on les bloque (revue D2, R19).
+  addEventListener("load", () => {
+    if (document.documentElement.dataset.pret === "1") return;
+    document.getElementById("panne-page").hidden = false;
+    for (const b of document.querySelectorAll("form button")) b.disabled = true;
+  });
+</script>
 <script type="module">
-  import { creerCompte } from "./compte.js";
+  // Le « ?v= » suit l'empreinte de compte.js (sha256, 8 premiers caractères ; test/page-compte.test.ts le vérifie) :
+  // une page neuve ne reçoit jamais l'ancien module encore en cache chez GitHub Pages (revue D2, R19).
+  import { creerCompte, creerParcours } from "./compte.js?v=f98d8912";
   // L'adresse du serveur et sa clé PUBLIQUE (la même que dans les apps) : elle n'ouvre rien seule.
   const config = window.CONFIG_COMPTE ?? { url: "https://vpavnptacrgbuowrzhzr.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwYXZucHRhY3JnYnVvd3J6aHpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NjM1NDksImV4cCI6MjEwNjQzOTU0OX0.2Nc4D4zhRmvhRLhSpLLzK4qZfTR-iGaMYAjtNjiVt3k" };
-  const compte = creerCompte(config);
-  let email = "";
-  let jeton = "";
+  // Une session gardée après une panne de la suppression est fermée à 9 min 30, et la page revient à l'adresse (revue D5, U7).
+  const parcours = creerParcours(creerCompte(config), { quandExpire: (r) => montrer(r) });
+  const boutonCode = document.querySelector("#etape-code button[type=submit]");
 
-  const etape = (id) => {
-    for (const e of document.querySelectorAll("form, #fin")) e.hidden = e.id !== id;
-    document.querySelector(`#${id} input, #${id} button`)?.focus();
-  };
-  const dire = (form, texte, erreur = false) => {
-    const m = form.querySelector(".message");
+  const dire = (conteneur, texte, erreur = false) => {
+    const m = conteneur.querySelector(".message");
     m.textContent = texte;
     m.classList.toggle("erreur", erreur);
   };
+  // Montrer l'étape PUIS écrire son message (un role=status encore caché n'est pas annoncé), puis placer le
+  // focus : sur le champ s'il y en a un, sinon sur le titre, jamais sur le bouton rouge (revue D1, Q31).
+  const montrer = (r) => {
+    for (const e of document.querySelectorAll("form, #fin")) e.hidden = e.id !== r.etape;
+    const conteneur = document.getElementById(r.etape);
+    if (r.etape === "etape-code") {
+      document.getElementById("adresse-visee").textContent = parcours.adresseMasquee();
+      boutonCode.textContent = r.finirSuppression ? "Vérifier le code et supprimer" : "Continuer";
+      // Un code refusé au bouton rouge reste dans le champ : le parent voit ce qu'il a tapé (revue D6, V12).
+      if (!r.garderCode) document.getElementById("code").value = "";
+    }
+    dire(conteneur, r.message ?? "", r.erreur === true);
+    (conteneur.querySelector("input") ?? conteneur.querySelector("h2"))?.focus();
+  };
+  // Pendant une requête, TOUS les boutons des étapes sont bloqués, pas seulement celui qui l'a lancée : « Ne rien
+  // supprimer » touché pendant la suppression faisait dire « Rien n'a été supprimé » sur un compte effacé (revue D5, U6).
+  const agir = async (conteneur, faire) => {
+    const boutons = [...document.querySelectorAll("form button")];
+    for (const b of boutons) b.disabled = true;
+    dire(conteneur, "");
+    try {
+      montrer(await faire());
+    } catch (x) {
+      dire(conteneur, x instanceof Error ? x.message : String(x), true);
+    } finally {
+      for (const b of boutons) b.disabled = false;
+    }
+  };
   const soumettre = (id, faire) => {
     const form = document.getElementById(id);
-    form.addEventListener("submit", async (ev) => {
+    form.addEventListener("submit", (ev) => {
       ev.preventDefault();
-      const bouton = form.querySelector("button");
-      bouton.disabled = true;
-      dire(form, "");
-      try {
-        await faire(form);
-      } catch (x) {
-        dire(form, x instanceof Error ? x.message : String(x), true);
-      } finally {
-        bouton.disabled = false;
-      }
+      void agir(form, () => faire(form));
     });
   };
 
-  soumettre("etape-email", async (form) => {
-    email = form.querySelector("#email").value;
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) throw new Error("Cette adresse ne semble pas complète.");
-    await compte.envoyerCode(email);
-    etape("etape-code");
+  soumettre("etape-email", (form) => parcours.adresse(form.querySelector("#email").value));
+  soumettre("etape-code", (form) => parcours.code(form.querySelector("#code").value));
+  soumettre("etape-confirmation", () => parcours.confirmer());
+  document.getElementById("retour").addEventListener("click", () => agir(document.getElementById("etape-code"), () => parcours.retour()));
+  // « Ne rien supprimer » et l'onglet fermé ferment la session que le code a ouverte (revue D4, T11).
+  document.getElementById("renoncer").addEventListener("click", () => agir(document.getElementById("etape-confirmation"), () => parcours.renoncer()));
+  addEventListener("pagehide", () => parcours.abandonner());
+  // La page revient du cache arrière après pagehide : sa session est fermée, l'étape 3 ne doit pas rester (revue D5, U8).
+  addEventListener("pageshow", (ev) => {
+    if (!ev.persisted) return;
+    const r = parcours.reprendre();
+    if (r) montrer(r);
   });
-  soumettre("etape-code", async (form) => {
-    jeton = await compte.verifier(email, form.querySelector("#code").value);
-    etape("etape-confirmation");
-  });
-  soumettre("etape-confirmation", async () => {
-    const r = await compte.supprimer(jeton);
-    jeton = "";
-    const fin = document.querySelector("#fin .message");
-    fin.textContent = r.familles > 0
-      ? `Votre compte et votre famille ont été effacés du serveur${r.appareils ? `, avec ${r.appareils} appareil${r.appareils > 1 ? "s" : ""} relié${r.appareils > 1 ? "s" : ""}` : ""}.`
-      : "Votre compte a été effacé. La famille reste à l'autre parent.";
-    etape("fin");
-  });
+  document.documentElement.dataset.pret = "1";
 </script>
 </body>
 </html>
