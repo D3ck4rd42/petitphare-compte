@@ -22,24 +22,34 @@
     table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: .97rem; }
     th, td { text-align: left; vertical-align: top; padding: .5rem .4rem; border-bottom: 1px solid #e6dccb; }
     th { font-weight: 700; }
+    td { overflow-wrap: anywhere; }
+    @media (max-width: 30rem) {
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr:first-child { display: none; }
+      tr { padding: .6rem 0; border-bottom: 1px solid #e6dccb; }
+      td { border: 0; padding: .1rem 0; }
+      td:first-child { font-weight: 700; }
+      td:nth-child(3)::before { content: "Où : "; font-weight: 600; }
+    }
   </style>
 </head>
 <body>
 <main>
   <div class="marque">Petit Phare</div>
   <h1>Politique de confidentialité</h1>
-  <p class="date">Apps Scoriki, Minuki et Chroniki · mise à jour le 29 décembre 2026</p>
+  <p class="date">Apps Scoriki, Minuki et Chroniki · mise à jour le 30 décembre 2026</p>
 
   <div class="carte">
     <p><strong>En bref.</strong> Sans compte, rien n'est envoyé à nos serveurs, sauf l'adresse de secours du code parent le jour où vous demandez un nouveau code. Si un parent crée un compte famille, les données des apps sont sauvegardées sur un serveur situé en France, pour les retrouver sur un autre téléphone et les partager entre les appareils de la famille. Pas de publicité, pas de mesure d'audience, aucune donnée vendue ni partagée à des fins commerciales.</p>
+    <p><a href="../enfants/">Une version pour les enfants</a> explique l'essentiel avec des mots simples.</p>
   </div>
 
   <h2>Qui est responsable</h2>
   <p>Les apps sont éditées sous le nom Petit Phare par <strong>Matthieu Colle</strong>, responsable du traitement des données. Pour toute question ou demande : <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a>.</p>
 
   <h2>Sans compte : rien n'est envoyé à nos serveurs</h2>
-  <p>Les trois apps fonctionnent entièrement sans compte. Les missions, les points, les moments, les parcours et les réglages sont alors enregistrés sur le téléphone. Si la sauvegarde d'Android est activée sur le téléphone, Android en garde une copie dans le compte Google du téléphone, pour les rendre après une réinstallation ; nous n'y avons pas accès. Désactiver cette sauvegarde, puis désinstaller l'app, efface tout.</p>
-  <p><strong>L'adresse de secours du code parent</strong>, si vous en laissez une dans Minuki, reste sur le téléphone. Elle n'est envoyée à notre serveur que le jour où vous demandez un nouveau code parent : elle y devient un compte de connexion sans famille, qui sert seulement à vous envoyer ce code.</p>
+  <p>Les trois apps fonctionnent entièrement sans compte. Les missions, les points, les moments, les parcours et les réglages sont alors enregistrés sur le téléphone. Si la sauvegarde d'Android est activée sur le téléphone, Android en garde une copie dans le compte Google du téléphone, le code parent et l'adresse de secours de Minuki et de Scoriki compris, pour les rendre après une réinstallation ; nous n'y avons pas accès. La sauvegarde Android comprend aussi les photos choisies dans Minuki. Vous pouvez enregistrer vous-même une copie de vos données, à l'endroit de votre choix : elle ne passe pas par nos serveurs. Désactiver la sauvegarde Android, puis désinstaller l'app, efface tout, sauf les copies que vous avez enregistrées vous-même.</p>
+  <p><strong>L'adresse de secours du code parent</strong>, si vous en laissez une dans Minuki ou Scoriki (Réglages › Le code parent), reste sur le téléphone, et dans sa sauvegarde Android si elle est activée. Elle n'est envoyée à notre serveur que le jour où vous demandez un nouveau code parent : elle y devient un compte de connexion sans famille, qui sert seulement à vous envoyer ce code et qui est effacé automatiquement quand il n'a été ni créé ni utilisé depuis 30 jours.</p>
   <p><strong>La montre.</strong> Si une montre connectée Wear OS est jumelée au téléphone, Minuki lui envoie la liste des moments par le service de Google prévu pour relier le téléphone et la montre. Cette liste ne passe pas par notre serveur.</p>
 
   <h2>Avec un compte famille : ce qui part sur le serveur</h2>
@@ -47,16 +57,17 @@
   <ul>
     <li><strong>Le parent</strong> : son adresse e-mail, pour se connecter par un code reçu par e-mail.</li>
     <li><strong>Les enfants</strong> : le prénom ou le pseudo que le parent choisit, et un avatar éventuel. Aucune date de naissance.</li>
-    <li><strong>Scoriki</strong> : les missions, la boutique de récompenses, les récompenses données, et le grand livre des points : chaque mission cochée, chaque achat et chaque correction, avec son libellé et l'heure où il a eu lieu.</li>
-    <li><strong>Minuki</strong> : les moments de la journée et les tâches qui les composent (le nom de la photo d'une tâche, jamais la photo), les séances terminées avec leur heure de fin, les points gagnés à chaque séance (versés au livre de Scoriki avec le nom du moment et l'heure), les choix de l'enfant (compagnon, pion, voix) et les bons livrés.</li>
+    <li><strong>Scoriki</strong> : les missions, la boutique de récompenses, la récompense que vise le bocal de l'enfant (celle qu'il a choisie comme son « rêve », ou sinon la prochaine de la boutique) et depuis quand, les récompenses données, et le grand livre des points : chaque mission cochée, chaque achat et chaque correction, avec son libellé et l'heure où il a eu lieu.</li>
+    <li><strong>Minuki</strong> : les moments de la journée et les tâches qui les composent (le nom de la photo d'une tâche, jamais la photo), les séances terminées, avec pour chacune son heure de fin, sa durée, les minutes qui restaient « pour toi » à l'arrivée, les étoiles et les points gagnés (versés au livre de Scoriki avec le nom du moment et l'heure), et si l'enfant a lancé le moment lui-même ; les choix de l'enfant (compagnon, pion, voix) et les bons livrés.</li>
     <li><strong>Chroniki</strong> : la progression de chaque parcours, enregistrée au jour près, sans heure ; les prénoms de l'équipage ; les réglages ; les parcours achetés.</li>
-    <li><strong>Les appareils reliés</strong> : l'app concernée, le nom générique de l'appareil (« Téléphone de l'enfant ») et l'enfant auquel chaque appareil est rattaché.</li>
+    <li><strong>Les appareils reliés</strong> : l'app concernée, un nom générique de l'appareil, écrit par l'app dans sa langue et sans prénom (« Téléphone de l'enfant » dans Scoriki et Chroniki, « Appareil de l'enfant » dans Minuki), et le ou les enfants auxquels chaque appareil est rattaché (quatre au plus sur une tablette partagée). Pour être relié, l'appareil envoie une demande de liaison, que le parent accepte ou refuse : elle porte ce nom générique et le prénom tapé sur l'appareil de l'enfant. Sur une tablette partagée, Minuki enregistre aussi la liste de ses enfants. Pour chacun : son prénom, le dessin choisi pour le reconnaître (une patte, une étoile, un cœur ou un poisson, jamais une photo), les points qu'il n'a pas encore versés, et un numéro tiré au hasard qui désigne l'appareil où il a été ajouté. Minuki enregistre enfin les moments de famille de la tablette (les tâches de chaque enfant, qui participe, le bonus d'équipe).</li>
   </ul>
   <p><strong>Ne partent jamais sur notre serveur</strong> : la position du téléphone (Chroniki se sert du GPS sur le téléphone seulement), les photos prises dans Minuki, les codes parent des apps, et les heures précises auxquelles un enfant joue un parcours.</p>
   <p><strong>Les adresses IP et l'heure des connexions</strong>, que tout serveur voit passer :</p>
   <ul>
     <li>pour se protéger des essais de code en série, le serveur note l'adresse IP de chaque essai de code d'appairage, effacée au bout d'un jour ;</li>
-    <li>le service de connexion garde, pour chaque session ouverte, l'adresse IP et le type de navigateur ou d'appareil, effacés avec la session, ainsi qu'un journal des connexions (adresse e-mail, adresse IP), effacé au bout de 30 jours ;</li>
+    <li>le service de connexion garde, pour chaque session de connexion, l'adresse IP et le type de navigateur ou d'appareil : une session n'expire pas d'elle-même et les garde jusqu'à ce que l'app la ferme ou que le compte soit effacé. Il tient aussi un journal des connexions (adresse e-mail, adresse IP), dont chaque ligne est effacée au bout de 30 jours ;</li>
+    <li>pour chaque appareil Minuki ou Scoriki relié, l'heure de sa dernière synchronisation, une seule, remplacée à chaque passage, que le parent voit dans l'espace parent ; elle est effacée avec l'appareil. Chroniki n'en laisse aucune ;</li>
     <li>notre hébergeur, Supabase, garde des journaux techniques des appels au serveur, adresse IP comprise, pendant 7 jours au plus.</li>
   </ul>
   <p>Ces traces sont datées à l'heure : elles disent quand un appareil s'est connecté ou a synchronisé ses données, jamais ce que l'enfant y a fait. Elles ne servent qu'à la sécurité et au bon fonctionnement du service, et s'effacent dans les délais ci-dessus. Les données de jeu de Chroniki ne gardent que le jour. Celles de Minuki et de Scoriki gardent l'heure, parce que les apps s'en servent : l'ordre des séances, les missions « une fois par jour », les récompenses « une fois par semaine ».</p>
@@ -64,42 +75,56 @@
   <h2>Pourquoi, et sur quelle base</h2>
   <ul>
     <li>Sauvegarder les données de la famille et les synchroniser entre ses appareils : c'est le service que le parent demande en créant le compte (exécution du service).</li>
-    <li>Protéger les comptes (codes à usage unique, limites d'essais) : intérêt légitime à la sécurité du service.</li>
+    <li>Envoyer un nouveau code parent à l'adresse de secours laissée dans l'app, quand vous le demandez (« Code parent oublié »), avec ou sans compte famille : c'est le service que vous demandez à ce moment-là (exécution du service).</li>
+    <li>Protéger les comptes (codes à usage unique, limites d'essais, journal des connexions, heure des passages d'une app à l'autre) : intérêt légitime à la sécurité du service.</li>
+    <li>Garder des copies de sauvegarde chiffrées, 30 jours au plus, y compris après la suppression d'un compte, pour remettre le service en état après une panne : intérêt légitime à la continuité du service, et obligation de sécurité (article 32 du RGPD).</li>
+    <li>Garder 40 jours l'identifiant technique des familles, des enfants et des comptes effacés, pour refaire ces effacements si une copie de sauvegarde est remise en service : respect du droit à l'effacement (obligation légale, article 17 du RGPD).</li>
   </ul>
   <p>Les données des enfants ne sont traitées que dans le compte créé par leur parent, qui décide de les y mettre et peut tout effacer à tout moment.</p>
 
   <h2>Qui les traite pour nous</h2>
   <table>
     <tr><th>Prestataire</th><th>Rôle</th><th>Où</th></tr>
-    <tr><td>Supabase</td><td>Base de données et connexion des comptes</td><td>Serveurs à Paris (Union européenne)</td></tr>
+    <tr><td>Supabase (Supabase Pte. Ltd, Singapour)</td><td>Base de données et connexion des comptes</td><td>Données hébergées à Paris (Union européenne), chez Amazon Web Services ; les appels au serveur passent par le réseau de Cloudflare ; le support de Supabase et certains de ses sous-traitants sont hors de l'Union européenne (Singapour, États-Unis)</td></tr>
     <tr><td>Brevo</td><td>Envoi des e-mails contenant les codes de connexion</td><td>France (Union européenne)</td></tr>
     <tr><td>GitHub Pages</td><td>Hébergement des pages compte.petitphare.fr (aucune donnée de compte n'y est stockée)</td><td>États-Unis ; comme tout hébergeur web, il voit l'adresse IP des visiteurs</td></tr>
     <tr><td>OVH</td><td>Redirection de l'adresse contact@petitphare.fr, et hébergement, sur un serveur en France, de la copie de sauvegarde chiffrée des données des comptes famille, gardée 30 jours au plus</td><td>France (Union européenne)</td></tr>
     <tr><td>Google (Gmail)</td><td>Boîte où arrivent les messages envoyés à contact@petitphare.fr (aucune donnée de compte n'y est stockée)</td><td>Serveurs de Google, possiblement hors de l'Union européenne (États-Unis)</td></tr>
   </table>
+  <p><strong>Les transferts hors de l'Union européenne</strong> reposent sur les garanties que chaque prestataire publie :</p>
+  <ul>
+    <li>Supabase : les clauses contractuelles types de la Commission européenne, intégrées à son accord de traitement des données (<a href="https://supabase.com/legal/dpa">supabase.com/legal/dpa</a>) ; la liste de ses sous-traitants est publique (<a href="https://supabase.com/legal/subprocessors">supabase.com/legal/subprocessors</a>) ;</li>
+    <li>Cloudflare, GitHub et Google : leur adhésion au cadre de protection des données UE–États-Unis (Data Privacy Framework), reconnu par la décision d'adéquation de la Commission européenne du 10 juillet 2023, et à défaut les clauses contractuelles types (voir les politiques de <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, de <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> et de <a href="https://policies.google.com/privacy/frameworks?hl=fr">Google</a>).</li>
+  </ul>
+  <p>Une copie de ces garanties peut être demandée à <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a>.</p>
   <p>Si vous demandez un itinéraire dans Chroniki, l'app ouvre Google Maps ou Plans avec le point de départ du parcours : ce service relève alors de sa propre politique.</p>
 
   <h2>Combien de temps</h2>
   <ul>
-    <li>Les données du compte famille : tant que le compte existe. À la suppression, elles sont effacées immédiatement du serveur, et des copies de sauvegarde sous 30 jours au plus.</li>
-    <li>Un appareil jamais accepté par le parent, ou retiré : son identifiant anonyme est effacé au bout de 7 jours.</li>
-    <li>Le compte de connexion né d'une adresse de secours, sans famille : il est gardé jusqu'à ce que vous en demandiez la suppression à <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a>.</li>
+    <li>Les données du compte famille : tant que le compte existe. À la suppression, elles sont effacées immédiatement du serveur, sauf le journal des connexions (adresse e-mail, adresse IP), effacé au plus tard 30 jours après, et des copies de sauvegarde sous 30 jours au plus.</li>
+    <li>Un appareil jamais accepté par le parent, refusé ou retiré : son identifiant anonyme est effacé au bout de 7 jours, avec sa demande de liaison (le nom de l'appareil et le prénom tapé dessus).</li>
+    <li>Un enfant retiré d'une tablette partagée : son prénom, son dessin, ses points pas encore versés et le numéro de l'appareil où il avait été ajouté restent dans le compte famille, marqués comme retirés, tant que le compte existe. Ils figurent dans le téléchargement des données de la famille. S'il était relié à la famille, il en reste un enfant, avec ses données. Pour tout effacer : supprimer le compte famille, ou demander l'effacement de cet enfant à <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a> : nous l'effaçons sous un mois, et cet effacement est refait si une copie de sauvegarde est remise en service.</li>
+    <li>Le compte de connexion né d'une adresse de secours, sans famille : il est effacé automatiquement quand il n'a été ni créé ni utilisé depuis 30 jours. Un nouveau code parent demandé plus tard le recrée. Pour l'effacer plus tôt, écrivez à <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a> : nous l'effaçons sous un mois, et cet effacement est refait si une copie de sauvegarde est remise en service. La page compte.petitphare.fr ne supprime que les comptes famille, et le code qu'elle vous enverrait compterait comme une utilisation.</li>
     <li>Une famille dont aucun membre (parent ou appareil) ne s'est connecté ni n'a synchronisé depuis 24 mois : son compte et toutes ses données (parents, enfants, appareils, journal, fiches) sont effacés automatiquement, sans autre avis. Ouvrir une app reliée ou se connecter suffit à repartir pour 24 mois.</li>
     <li>Les adresses IP des essais de code : un jour. Le journal des connexions : 30 jours. Les journaux techniques de l'hébergeur : 7 jours au plus.</li>
+    <li>Le journal d'envoi des e-mails de code chez Brevo (adresse du destinataire, objet, date et statut de l'envoi, copie de l'e-mail) : un mois. Brevo compte aussi les ouvertures de ces e-mails, sans les relier à une adresse.</li>
+    <li>Nos copies de sauvegarde, chiffrées et gardées sur un serveur d'OVH : chacune est effacée au bout de 30 jours au plus. Une copie reprend les données des comptes famille telles qu'elles étaient la nuit où elle a été faite. Elle ne contient ni le journal des connexions, ni les adresses IP des essais de code, ni l'adresse IP et le navigateur des sessions de connexion.</li>
+    <li>Pour qu'une copie de sauvegarde remise en service ne fasse pas revenir ce qui a été effacé depuis, le serveur garde 40 jours l'identifiant technique (un numéro tiré au hasard, sans nom ni adresse) de chaque famille, de chaque enfant et de chaque compte effacé, et refait ces effacements avant de rouvrir le service. Ce registre vit sur le serveur lui-même : si le serveur entier était perdu, les effacements faits depuis la dernière copie, faite chaque jour, soit une journée au plus, ne pourraient pas être refaits. Nous le signalerions alors en tête de cette page, avec les dates concernées, et une suppression faite pendant ces dates serait à refaire. Les rares corrections faites à la main sont notées à part, 40 jours, sans nom ni adresse, pour être refaites aussi.</li>
+    <li>Quand un parent passe d'une app à l'autre sur le même téléphone, l'heure de ce passage, le compte concerné et l'identifiant de la session de connexion que ce passage ouvre, pour que cette session ne puisse ni supprimer le compte, ni télécharger les données, ni retirer un appareil sans un code e-mail : un jour.</li>
     <li>Les messages envoyés à contact@petitphare.fr : 3 ans après le dernier échange, puis supprimés.</li>
   </ul>
 
   <h2>Vos droits</h2>
   <p>Vous pouvez à tout moment accéder à vos données, les rectifier, les effacer, les récupérer dans un format réutilisable, vous opposer à leur traitement ou en demander la limitation.</p>
   <ul>
-    <li><strong>Télécharger</strong> toutes les données de la famille : espace parent de l'une des apps, « Télécharger les données de la famille ».</li>
+    <li><strong>Télécharger</strong> toutes les données de la famille : espace parent de l'une des apps, « Télécharger les données de la famille ». Pour chaque appareil relié, le téléchargement donne l'heure de ses connexions, mais pas ses adresses IP : un appareil peut se trouver dans un autre foyer, et son adresse IP pourrait dire où. Ces adresses ne servent qu'à la sécurité et s'effacent dans les délais ci-dessus. Vos propres connexions, elles, y figurent avec leur adresse IP.</li>
     <li><strong>Supprimer</strong> le compte et toutes les données de la famille : espace parent de l'une des apps, ou sans app sur <a href="https://compte.petitphare.fr/">compte.petitphare.fr</a>.</li>
     <li>Pour toute autre demande : <a href="mailto:contact@petitphare.fr">contact@petitphare.fr</a>.</li>
   </ul>
   <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr/">cnil.fr</a>).</p>
 
   <h2>Sécurité</h2>
-  <p>Les échanges avec le serveur sont chiffrés (HTTPS). Le serveur ne laisse chaque appareil voir que l'enfant auquel il est rattaché, et chaque famille ne voit qu'elle-même. Les codes de connexion et d'appairage ne servent qu'une fois. Un code de connexion, reçu par e-mail, expire au bout d'une heure ; un code d'appairage, au bout de 10 minutes. Le code qui relie entre elles les apps d'un même téléphone, que personne ne tape, ne sert qu'une fois et expire en 7 jours ; il ne quitte jamais le téléphone. Supprimer le compte, télécharger les données ou retirer un appareil demande une connexion de moins de 10 minutes, confirmée par un code e-mail dans l'app.</p>
+  <p>Les échanges avec le serveur sont chiffrés (HTTPS). Le serveur ne laisse chaque appareil voir que le ou les enfants auxquels le parent l'a rattaché (quatre au plus sur une tablette partagée) ; seules la liste des enfants d'une tablette partagée (prénom, dessin, points pas encore versés, appareil où chacun a été ajouté) et ses moments de famille (tâches de chaque enfant, participants, bonus) sont aussi lus et modifiables par les autres appareils de son premier enfant. Chaque famille ne voit qu'elle-même. Les codes de connexion et d'appairage ne servent qu'une fois. Un code de connexion, reçu par e-mail, expire au bout d'une heure ; un code d'appairage, au bout de 10 minutes. Le code qui relie entre elles les apps d'un même téléphone, que personne ne tape, ne sert qu'une fois et expire en 7 jours. Il ne passe jamais sur un autre appareil, et le serveur, qui le fabrique, n'en garde que l'empreinte. Supprimer le compte, télécharger les données ou retirer un appareil demande une connexion ouverte depuis moins de 10 minutes par un code reçu par e-mail et tapé dans l'app (ou sur compte.petitphare.fr pour la suppression). Une connexion ouverte par le passage d'une app à l'autre, sans code, ne suffit jamais.</p>
 
   <h2>Changements</h2>
   <p>Si cette politique change, la date en haut de la page change aussi. Un changement important sera annoncé dans les apps.</p>
